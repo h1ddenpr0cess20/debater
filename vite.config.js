@@ -29,7 +29,7 @@ function debaterApi(env) {
         if (req.url.split('?')[0] !== REALTIME_PATH) return;
         /** Same reason as in createApp: a WebSocket is not same-origin by
          *  default, and this one dials on our key. */
-        if (!sameOrigin(req)) return refuseUpgrade(socket);
+        if (!sameOrigin(req, config)) return refuseUpgrade(socket);
         realtime.handleUpgrade(req, socket, head);
       });
 
@@ -56,7 +56,8 @@ export default defineConfig(({ mode }) => {
     plugins: [debaterApi(env), ...(lan ? [basicSsl({ certDir: CERT_DIR })] : [])],
     server: {
       port: Number(env.PORT) || 5173,
-      host: true,
+      /** The network only for `dev:lan`; plain `dev` stays on this machine. */
+      host: lan,
     },
     build: {
       target: 'es2022',
