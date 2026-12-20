@@ -180,5 +180,7 @@ self-signed certificate: terminate TLS in front of it, or mount a real
 | | |
 |---|---|
 | `PORT` | Default 5173, for both the dev server and the built one. |
+| `HOST` | Which interface `npm start` binds. This machine only unless set (e.g. `0.0.0.0`) or serving TLS; the Docker image sets it. |
+| `ALLOWED_HOSTS` | Comma-separated names the server may be reached by besides `localhost` and IP addresses. |
 | `TRANSCRIPT` | Set false to stop the page keeping a log of debates. |
 | `ENGINE` | `openai` or `xai`. Which one the page opens on. |

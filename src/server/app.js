@@ -59,7 +59,7 @@ export function createApp(config = loadConfig(), { root = DIST, tls = null } = {
    */
   server.on('upgrade', (req, socket, head) => {
     if (req.url.split('?')[0] !== REALTIME_PATH) return socket.destroy();
-    if (!sameOrigin(req)) return refuseUpgrade(socket);
+    if (!sameOrigin(req, config)) return refuseUpgrade(socket);
     realtime.handleUpgrade(req, socket, head);
   });
 
